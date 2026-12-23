@@ -1,3 +1,4 @@
+<!-- Page of the mood server: login button, then the profile and the tokens of the user -->
 <!doctype html>
 <html>
   <head>
@@ -17,6 +18,7 @@
   </head>
 
   <body>
+    <!-- Only one of the 2 blocks is visible, login or loggedin -->
     <div class="container">
       <div id="login">
         <h1>This is an example of the Authorization Code flow</h1>
@@ -31,6 +33,7 @@
       </div>
     </div>
 
+    <!-- Handlebars template filled with the answer of /v1/me, the double braces escape the html -->
     <script id="user-profile-template" type="text/x-handlebars-template">
       <h1>Logged in as {{display_name}}</h1>
       <div class="media">
@@ -51,6 +54,7 @@
       </div>
     </script>
 
+    <!-- Shows the 2 tokens -->
     <script id="oauth-template" type="text/x-handlebars-template">
       <h2>oAuth info</h2>
       <dl class="dl-horizontal">
@@ -78,6 +82,7 @@
           return hashParams;
         }
 
+        // Preparing the 2 templates
         var userProfileSource = document.getElementById('user-profile-template').innerHTML,
             userProfileTemplate = Handlebars.compile(userProfileSource),
             userProfilePlaceholder = document.getElementById('user-profile');
@@ -92,6 +97,7 @@
             refresh_token = params.refresh_token,
             error = params.error;
 
+        // Coming from /callback, error is state_mismatch or invalid_token
         if (error) {
           alert('There was an error during the authentication');
         } else {
@@ -102,6 +108,7 @@
               refresh_token: refresh_token
             });
 
+            // Get the profile directly from Spotify with the token
             $.ajax({
                 url: 'https://api.spotify.com/v1/me',
                 headers: {
@@ -120,6 +127,7 @@
               $('#loggedin').hide();
           }
 
+          // Ask our server for a new access token
           document.getElementById('obtain-new-token').addEventListener('click', function() {
             $.ajax({
               url: '/refresh_token',

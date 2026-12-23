@@ -1,3 +1,4 @@
+<!-- Spotify example of the Implicit Grant flow, everything happens in the browser -->
 <!doctype html>
 <html>
   <head>
@@ -16,6 +17,7 @@
     </style>
   </head>
 
+  <!-- Only one of the 2 blocks is visible, login or loggedin -->
   <body>
     <div class="container">
       <div id="login">
@@ -30,6 +32,7 @@
       </div>
     </div>
 
+    <!-- Handlebars template filled with the answer of /v1/me -->
     <script id="user-profile-template" type="text/x-handlebars-template">
       <h1>Logged in as {{display_name}}</h1>
       <div class="media">
@@ -50,6 +53,7 @@
       </div>
     </script>
 
+    <!-- Shows the access token, this template is prepared but never displayed -->
     <script id="oauth-template" type="text/x-handlebars-template">
       <h2>oAuth info</h2>
       <dl class="dl-horizontal">
@@ -96,6 +100,7 @@
         var userProfileSource = document.getElementById('user-profile-template').innerHTML,
             userProfileTemplate = Handlebars.compile(userProfileSource),
             userProfilePlaceholder = document.getElementById('user-profile');
+            // The line above ends with a semicolon, so these 3 are global variables
 
             oauthSource = document.getElementById('oauth-template').innerHTML,
             oauthTemplate = Handlebars.compile(oauthSource),
@@ -107,6 +112,7 @@
             state = params.state,
             storedState = localStorage.getItem(stateKey);
 
+        // The state must be the one saved before the login
         if (access_token && (state == null || state !== storedState)) {
           alert('There was an error during the authentication');
         } else {
@@ -131,11 +137,13 @@
 
           document.getElementById('login-button').addEventListener('click', function() {
 
+            // Placeholders, put your own values to run the example
             var client_id = 'CLIENT_ID'; // Your client id
             var redirect_uri = 'REDIRECT_URI'; // Your redirect uri
 
             var state = generateRandomString(16);
 
+            // Saved to compare it when Spotify sends the user back
             localStorage.setItem(stateKey, state);
             var scope = 'user-read-private user-read-email';
 
