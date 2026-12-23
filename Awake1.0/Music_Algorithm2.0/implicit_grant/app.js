@@ -11,4 +11,4 @@ var express = require('express'); // Express web server framework
 var app = express();
 app.use(express.static(__dirname + '/public'));
 console.log('Listening on 8888');
-app.listen(8888);
+app.listen(8888, '127.0.0.1'); // only this computer
